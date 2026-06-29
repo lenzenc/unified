@@ -1,0 +1,161 @@
+/* =====================================================================
+   Meridian Advisor Console — Design Tokens
+   Extracted from the Advisory Firm Manager prototype.
+   Single source of truth: tailwind.config.js references these variables.
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     PRIMITIVE PALETTE — raw values, do not consume directly in UI.
+     Prefer the semantic tokens below.
+     --------------------------------------------------------------- */
+
+  /* Brand — Amber (the single accent color) */
+  --amber-50:  #fffaf2;
+  --amber-100: #fff3e2;
+  --amber-200: #fde9c8;
+  --amber-300: #f6c879;
+  --amber-400: #f6b14a;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+
+  /* Navy — sidebar / dark chrome */
+  --navy-600: #243044;
+  --navy-700: #1b2942;
+  --navy-800: #101a2e;
+  --navy-850: #0f1828;
+  --navy-900: #0c1322;
+
+  /* Slate — neutral ink, borders, surfaces */
+  --slate-950: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-150: #e6e8ec;
+  --slate-100: #eef1f5;
+  --slate-75:  #f1f3f6;
+  --slate-50:  #f5f6f8;
+  --white:     #ffffff;
+
+  /* ---------------------------------------------------------------
+     SEMANTIC TOKENS — consume these in components.
+     --------------------------------------------------------------- */
+
+  /* Surfaces */
+  --color-bg:             var(--slate-50);   /* app background        */
+  --color-surface:        var(--white);      /* cards, panels         */
+  --color-surface-subtle: #fafbfc;           /* table heads, insets   */
+  --color-surface-inset:  #fafbfc;           /* read-only field wells */
+
+  /* Borders / dividers (light → heavy) */
+  --color-border:         var(--slate-150);  /* default hairline      */
+  --color-border-subtle:  var(--slate-75);   /* inner dividers        */
+  --color-border-field:   #e2e6ec;           /* inputs                */
+  --color-border-strong:  #d8dde4;           /* hover / emphasis      */
+
+  /* Text */
+  --text-primary:   var(--slate-950);
+  --text-secondary: var(--slate-600);
+  --text-tertiary:  var(--slate-500);
+  --text-muted:     var(--slate-400);
+  --text-on-dark:   #f1f5f9;
+  --text-on-accent: var(--white);
+
+  /* Accent (interactive amber) */
+  --accent:        var(--amber-600);
+  --accent-hover:  var(--amber-700);
+  --accent-soft:   var(--amber-100);
+  --accent-link:   var(--amber-700);
+  --focus-ring:    var(--amber-400);
+
+  /* Sidebar / dark surfaces */
+  --sidebar-bg-from: var(--navy-800);
+  --sidebar-bg-to:   var(--navy-900);
+  --sidebar-text:    var(--slate-300);
+  --sidebar-text-muted: var(--slate-500);
+  --sidebar-active-bg:  rgba(246, 177, 74, 0.12);
+  --sidebar-active-bar: var(--amber-400);
+
+  /* Status — Active / Inactive / Archived */
+  --status-active-surface:   #e7f6ee;
+  --status-active-text:      #047857;
+  --status-active-dot:       #10b981;
+  --status-inactive-surface: var(--slate-100);
+  --status-inactive-text:    var(--slate-500);
+  --status-inactive-dot:     var(--slate-400);
+  --status-archived-surface: #fdeee6;
+  --status-archived-text:    #c2410c;
+  --status-archived-dot:     #f97316;
+
+  /* Specialty chips (enum tags) */
+  --spec-wealth-surface:     #eef2ff;
+  --spec-wealth-text:        #4338ca;
+  --spec-tax-surface:        #f7edff;
+  --spec-tax-text:           #7e22ce;
+  --spec-estate-surface:     #e6f6ed;
+  --spec-estate-text:        #047857;
+  --spec-insurance-surface:  #ffeef2;
+  --spec-insurance-text:     #be123c;
+  --spec-retirement-surface: #fff3e2;
+  --spec-retirement-text:    #b45309;
+
+  /* ---------------------------------------------------------------
+     TYPOGRAPHY
+     --------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+
+  --text-2xs:  11px;   /* uppercase eyebrow labels */
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 13.5px; /* default body in this UI  */
+  --text-md:   14px;
+  --text-lg:   15px;
+  --text-xl:   17px;   /* modal titles             */
+  --text-2xl:  19px;   /* panel / card headings    */
+  --text-3xl:  22px;   /* page H1                  */
+  --text-4xl:  25px;   /* KPI numbers              */
+
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-book:     550;
+  --weight-semibold: 600;
+  --weight-bold:     650;
+  --weight-heavy:    680;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug:  -0.01em;
+  --tracking-wide:   0.05em;  /* uppercase labels */
+
+  /* ---------------------------------------------------------------
+     RADII
+     --------------------------------------------------------------- */
+  --radius-sm:   7px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   15px;
+  --radius-2xl:  18px;
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------
+     ELEVATION
+     --------------------------------------------------------------- */
+  --shadow-xs:     0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-card:   0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 30px -18px rgba(16, 24, 40, 0.18);
+  --shadow-hover:  0 4px 16px -8px rgba(16, 24, 40, 0.22);
+  --shadow-button: 0 1px 2px rgba(217, 119, 6, 0.30), 0 6px 16px -8px rgba(217, 119, 6, 0.50);
+  --shadow-panel:  -20px 0 50px -20px rgba(16, 24, 40, 0.40);
+  --shadow-modal:  0 30px 70px -25px rgba(16, 24, 40, 0.50);
+
+  /* ---------------------------------------------------------------
+     LAYOUT
+     --------------------------------------------------------------- */
+  --sidebar-width:    248px;
+  --content-max:      1180px;
+  --slideover-width:  520px;
+  --panel-width:      480px;
+  --header-blur:      12px;
+}

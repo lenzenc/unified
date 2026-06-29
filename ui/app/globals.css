@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design tokens — values sourced from design/tokens.css.
+   @tailwindcss/postcss v4 cannot resolve imports outside the package
+   root, so the token block is inlined here. Keep in sync with
+   design/tokens.css when values change.
+   ===================================================================== */
+
+:root {
+  /* ── PRIMITIVE PALETTE ─────────────────────────────────────────────── */
+
+  /* Brand — Amber */
+  --amber-50:  #fffaf2;
+  --amber-100: #fff3e2;
+  --amber-200: #fde9c8;
+  --amber-300: #f6c879;
+  --amber-400: #f6b14a;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+
+  /* Navy — sidebar / dark chrome */
+  --navy-600: #243044;
+  --navy-700: #1b2942;
+  --navy-800: #101a2e;
+  --navy-850: #0f1828;
+  --navy-900: #0c1322;
+
+  /* Slate — neutral ink, borders, surfaces */
+  --slate-950: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-150: #e6e8ec;
+  --slate-100: #eef1f5;
+  --slate-75:  #f1f3f6;
+  --slate-50:  #f5f6f8;
+  --white:     #ffffff;
+
+  /* ── SEMANTIC TOKENS ───────────────────────────────────────────────── */
+
+  /* Surfaces */
+  --color-bg:             var(--slate-50);
+  --color-surface:        var(--white);
+  --color-surface-subtle: #fafbfc;
+  --color-surface-inset:  #fafbfc;
+
+  /* Borders */
+  --color-border:         var(--slate-150);
+  --color-border-subtle:  var(--slate-75);
+  --color-border-field:   #e2e6ec;
+  --color-border-strong:  #d8dde4;
+
+  /* Text */
+  --text-primary:   var(--slate-950);
+  --text-secondary: var(--slate-600);
+  --text-tertiary:  var(--slate-500);
+  --text-muted:     var(--slate-400);
+  --text-on-dark:   #f1f5f9;
+  --text-on-accent: var(--white);
+
+  /* Accent */
+  --accent:        var(--amber-600);
+  --accent-hover:  var(--amber-700);
+  --accent-soft:   var(--amber-100);
+  --accent-link:   var(--amber-700);
+  --focus-ring:    var(--amber-400);
+
+  /* Sidebar */
+  --sidebar-bg-from:     var(--navy-800);
+  --sidebar-bg-to:       var(--navy-900);
+  --sidebar-text:        var(--slate-300);
+  --sidebar-text-muted:  var(--slate-500);
+  --sidebar-active-bg:   rgba(246, 177, 74, 0.12);
+  --sidebar-active-bar:  var(--amber-400);
+
+  /* Status */
+  --status-active-surface:   #e7f6ee;
+  --status-active-text:      #047857;
+  --status-active-dot:       #10b981;
+  --status-inactive-surface: var(--slate-100);
+  --status-inactive-text:    var(--slate-500);
+  --status-inactive-dot:     var(--slate-400);
+  --status-archived-surface: #fdeee6;
+  --status-archived-text:    #c2410c;
+  --status-archived-dot:     #f97316;
+
+  /* Specialty chips */
+  --spec-wealth-surface:     #eef2ff;
+  --spec-wealth-text:        #4338ca;
+  --spec-tax-surface:        #f7edff;
+  --spec-tax-text:           #7e22ce;
+  --spec-estate-surface:     #e6f6ed;
+  --spec-estate-text:        #047857;
+  --spec-insurance-surface:  #ffeef2;
+  --spec-insurance-text:     #be123c;
+  --spec-retirement-surface: #fff3e2;
+  --spec-retirement-text:    #b45309;
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+
+  --text-2xs:  11px;
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 13.5px;
+  --text-md:   14px;
+  --text-lg:   15px;
+  --text-xl:   17px;
+  --text-2xl:  19px;
+  --text-3xl:  22px;
+  --text-4xl:  25px;
+
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-book:     550;
+  --weight-semibold: 600;
+  --weight-bold:     650;
+  --weight-heavy:    680;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug:  -0.01em;
+  --tracking-wide:   0.05em;
+
+  /* ── RADII ─────────────────────────────────────────────────────────── */
+  --radius-sm:   7px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   15px;
+  --radius-2xl:  18px;
+  --radius-full: 9999px;
+
+  /* ── ELEVATION ─────────────────────────────────────────────────────── */
+  --shadow-xs:     0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-card:   0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 30px -18px rgba(16, 24, 40, 0.18);
+  --shadow-hover:  0 4px 16px -8px rgba(16, 24, 40, 0.22);
+  --shadow-button: 0 1px 2px rgba(217, 119, 6, 0.30), 0 6px 16px -8px rgba(217, 119, 6, 0.50);
+  --shadow-panel:  -20px 0 50px -20px rgba(16, 24, 40, 0.40);
+  --shadow-modal:  0 30px 70px -25px rgba(16, 24, 40, 0.50);
+
+  /* ── LAYOUT ────────────────────────────────────────────────────────── */
+  --sidebar-width:   248px;
+  --content-max:     1180px;
+  --slideover-width: 520px;
+  --panel-width:     480px;
+  --header-blur:     12px;
+}
+
+@theme inline {
+  /* ── Colors as Tailwind utilities ──────────────────────────────────── */
+  --color-bg:             var(--color-bg);
+  --color-surface:        var(--color-surface);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-surface-inset:  var(--color-surface-inset);
+
+  --color-border:         var(--color-border);
+  --color-border-subtle:  var(--color-border-subtle);
+  --color-border-field:   var(--color-border-field);
+  --color-border-strong:  var(--color-border-strong);
+
+  /* Text colors as --color-ink-* (avoids conflict with Tailwind v4 --text-* = font-size) */
+  --color-ink:            var(--text-primary);
+  --color-ink-secondary:  var(--text-secondary);
+  --color-ink-tertiary:   var(--text-tertiary);
+  --color-ink-muted:      var(--text-muted);
+  --color-ink-on-dark:    var(--text-on-dark);
+  --color-ink-on-accent:  var(--text-on-accent);
+
+  --color-brand-50:  var(--amber-50);
+  --color-brand-100: var(--amber-100);
+  --color-brand-200: var(--amber-200);
+  --color-brand-300: var(--amber-300);
+  --color-brand-400: var(--amber-400);
+  --color-brand-500: var(--amber-500);
+  --color-brand-600: var(--amber-600);
+  --color-brand-700: var(--amber-700);
+
+  --color-accent:       var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft:  var(--accent-soft);
+
+  --color-navy-600: var(--navy-600);
+  --color-navy-700: var(--navy-700);
+  --color-navy-800: var(--navy-800);
+  --color-navy-850: var(--navy-850);
+  --color-navy-900: var(--navy-900);
+
+  --color-status-active:        var(--status-active-surface);
+  --color-status-active-text:   var(--status-active-text);
+  --color-status-active-dot:    var(--status-active-dot);
+  --color-status-inactive:      var(--status-inactive-surface);
+  --color-status-inactive-text: var(--status-inactive-text);
+  --color-status-inactive-dot:  var(--status-inactive-dot);
+  --color-status-archived:      var(--status-archived-surface);
+  --color-status-archived-text: var(--status-archived-text);
+  --color-status-archived-dot:  var(--status-archived-dot);
+
+  --color-spec-wealth:          var(--spec-wealth-surface);
+  --color-spec-wealth-text:     var(--spec-wealth-text);
+  --color-spec-tax:             var(--spec-tax-surface);
+  --color-spec-tax-text:        var(--spec-tax-text);
+  --color-spec-estate:          var(--spec-estate-surface);
+  --color-spec-estate-text:     var(--spec-estate-text);
+  --color-spec-insurance:       var(--spec-insurance-surface);
+  --color-spec-insurance-text:  var(--spec-insurance-text);
+  --color-spec-retirement:      var(--spec-retirement-surface);
+  --color-spec-retirement-text: var(--spec-retirement-text);
+
+  /* ── Typography ────────────────────────────────────────────────────── */
+  --font-sans: var(--font-sans);
+
+  --text-2xs:  var(--text-2xs);
+  --text-xs:   var(--text-xs);
+  --text-sm:   var(--text-sm);
+  --text-base: var(--text-base);
+  --text-md:   var(--text-md);
+  --text-lg:   var(--text-lg);
+  --text-xl:   var(--text-xl);
+  --text-2xl:  var(--text-2xl);
+  --text-3xl:  var(--text-3xl);
+  --text-4xl:  var(--text-4xl);
+
+  /* ── Radius ────────────────────────────────────────────────────────── */
+  --radius-sm:   var(--radius-sm);
+  --radius-md:   var(--radius-md);
+  --radius-lg:   var(--radius-lg);
+  --radius-xl:   var(--radius-xl);
+  --radius-2xl:  var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  /* ── Shadows ───────────────────────────────────────────────────────── */
+  --shadow-xs:     var(--shadow-xs);
+  --shadow-card:   var(--shadow-card);
+  --shadow-hover:  var(--shadow-hover);
+  --shadow-button: var(--shadow-button);
+  --shadow-panel:  var(--shadow-panel);
+  --shadow-modal:  var(--shadow-modal);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  -webkit-font-smoothing: antialiased;
+}
